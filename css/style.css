@@ -244,6 +244,14 @@ h6,
     box-shadow: none;
 }
 
+.navbar-toggler-icon {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="light"] .navbar-toggler-icon {
+    filter: invert(0);
+}
+
 .btn {
     border-radius: 0;
     padding: 10px 20px;
@@ -342,7 +350,6 @@ h6,
 
 /* Hover Sibling Blur Effect */
 .row:has(.glass-card:hover) .glass-card:not(:hover) {
-    filter: blur(6px);
     opacity: 0.4;
     transform: scale(0.95);
 }
@@ -700,6 +707,34 @@ h6,
     border-radius: 15px;
 }
 
+.icon-box {
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.d-flex:hover .icon-box,
+.icon-box:hover {
+    background-color: #000000 !important;
+    color: var(--text-white) !important;
+}
+
+.d-flex:hover .icon-box.text-white,
+.icon-box:hover.text-white {
+    color: var(--text-white) !important;
+}
+
+/* Prevent icons inside icon-box from turning grey when the glass card is hovered */
+.glass-card:hover .icon-box i {
+    color: var(--text-white) !important;
+    transform: none;
+}
+
+.d-flex:hover .icon-box i,
+.icon-box:hover i {
+    color: var(--text-white) !important;
+    transform: scale(1.2) rotate(5deg);
+}
+
 .custom-floating .form-control {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-color);
@@ -735,7 +770,7 @@ h6,
 
 .custom-floating .form-control:focus~label::after,
 .custom-floating .form-control:not(:placeholder-shown)~label::after {
-    background-color: var(--bg-primary) !important;
+    background-color: transparent !important;
 }
 
 .social-icon {
