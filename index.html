@@ -17,8 +17,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+
+    <script>
+        (function () {
+            var stored = null;
+            try {
+                stored = localStorage.getItem('portfolio-theme');
+            } catch (e) {}
+            var theme = (stored === 'light' || stored === 'dark')
+                ? stored
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -28,7 +41,7 @@
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 
-<body class="dark-theme">
+<body>
 
     <div class="bg-orbs-container">
         <div class="orb orb-1"></div>
@@ -38,21 +51,31 @@
 
     <div id="loader">
         <div class="loader-content">
-            <h1 class="loader-logo">HARIKARAN</h1>
+            <h1 class="loader-logo">HK</h1>
             <div class="loader-bar"></div>
         </div>
     </div>
 
     <div class="nav-wrapper fixed-top d-flex justify-content-center w-100 mt-3 px-3">
         <nav class="navbar navbar-expand-lg custom-nav pill-nav" id="navbar">
-            <div class="container-fluid px-2 px-lg-4">
+            <div class="container-fluid px-2 px-lg-3">
                 <a class="navbar-brand logo-text" href="#home">HK.</a>
-                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-3">
+                    <button id="themeToggle" type="button" class="theme-toggle-btn"
+                        aria-label="Switch to day theme" title="Switch to day theme">
+                        <span class="theme-toggle-track" aria-hidden="true">
+                            <span class="theme-toggle-icon theme-toggle-sun"><i class="fas fa-sun"></i></span>
+                            <span class="theme-toggle-icon theme-toggle-moon"><i class="fas fa-moon"></i></span>
+                            <span class="theme-toggle-thumb"></span>
+                        </span>
+                    </button>
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+                <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
                     <ul class="navbar-nav ms-auto align-items-center">
                         <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
                         <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
@@ -60,16 +83,9 @@
                         <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
                         <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
-                            <a href="resume/resume.pdf" class="btn btn-primary-glass btn-sm"
-                                style="padding: 4px 12px; font-size: 0.85rem;" target="_blank">Resume</a>
-                        </li>
-                        <li class="nav-item ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center justify-content-center">
-                            <button id="themeToggle"
-                                class="btn btn-outline-glass rounded-circle p-0 d-flex align-items-center justify-content-center"
-                                aria-label="Toggle Theme" style="width: 32px; height: 32px;">
-                                <i class="fas fa-moon m-0" style="font-size: 0.85rem;"></i>
-                            </button>
+                        <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+                            <a href="resume/resume.pdf" class="btn btn-primary-glass btn-sm nav-resume-btn"
+                                target="_blank">Resume</a>
                         </li>
                     </ul>
                 </div>
@@ -606,9 +622,11 @@
                         <h6 class="text-gray mb-3 fs-7 text-uppercase">Connect with me</h6>
                         <div class="social-links d-flex gap-3">
                             <a href="https://linkedin.com/in/hxrikaran" target="_blank"
+                                aria-label="LinkedIn profile" title="LinkedIn"
                                 class="social-icon bg-glass border border-secondary text-white d-flex justify-content-center align-items-center"><i
                                     class="fab fa-linkedin-in"></i></a>
                             <a href="https://github.com/Hxrikaran" target="_blank"
+                                aria-label="GitHub profile" title="GitHub"
                                 class="social-icon bg-glass border border-secondary text-white d-flex justify-content-center align-items-center"><i
                                     class="fab fa-github"></i></a>
                         </div>
@@ -669,7 +687,7 @@
         <div class="container text-center">
             <p class="mb-0 text-gray">&copy; <span id="currentYear"></span> Harikaran K. All Rights Reserved.</p>
         </div>
-        <button id="backToTop" class="btn btn-primary-glass rounded-circle position-absolute" title="Go to top">
+        <button id="backToTop" class="btn btn-primary-glass rounded-circle position-absolute" title="Go to top" aria-label="Back to top">
             <i class="fas fa-arrow-up"></i>
         </button>
     </footer>

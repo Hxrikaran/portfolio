@@ -1,71 +1,95 @@
+/* ==========================================================================
+   Responsive Breakpoints & Touch Adaptations
+   ========================================================================== */
+
 @media (min-width: 1400px) {
     .container {
-        max-width: 1320px;
+        max-width: 1200px;
+    }
+}
+
+@media (max-height: 760px) and (min-width: 992px) {
+    .hero-section {
+        padding-top: 108px;
+        padding-bottom: 48px;
+        min-height: auto !important;
     }
 
-    .hero-title {
-        font-size: 7.5rem;
+    .scroll-indicator {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        margin-top: 2.25rem;
     }
 }
 
 @media (max-width: 1199.98px) {
     .hero-title {
-        font-size: clamp(3.5rem, 6vw, 5.5rem);
+        font-size: clamp(2.3rem, 5vw, 3.6rem);
     }
 
     .floating-icon {
-        width: 50px;
-        height: 50px;
-        font-size: 1.2rem;
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
     }
 
     .icon-react {
-        right: 0;
+        right: -12px;
     }
 
     .icon-node {
-        left: -10px;
+        left: -12px;
     }
 
     .icon-js {
-        right: -10px;
+        right: -12px;
     }
 }
 
 @media (max-width: 991.98px) {
     .py-100 {
-        padding: 80px 0;
+        padding: 72px 0;
     }
 
     .custom-nav.pill-nav {
-        padding: 8px 15px;
+        padding: 8px 14px;
     }
 
     .navbar-collapse {
-        background: rgba(var(--bg-primary-rgb), 0.85);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        border: 1px solid var(--border-color);
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 15px;
-        padding: 20px;
-        margin-top: 15px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        margin-top: 12px;
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
         z-index: 1000;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        box-shadow: var(--shadow-lg);
     }
 
     .nav-item {
-        margin: 10px 0;
+        margin: 4px 0;
         text-align: center;
+        width: 100%;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 8px 14px !important;
+    }
+
+    .nav-resume-btn {
+        width: 100%;
+        margin-top: 4px;
     }
 
     .hero-section {
-        padding-top: 70px;
-        padding-bottom: 40px;
+        padding-top: 108px;
+        padding-bottom: 56px;
         text-align: center;
         flex-direction: column;
         justify-content: center;
@@ -80,7 +104,7 @@
         bottom: auto;
         left: auto;
         transform: none;
-        margin-top: 40px;
+        margin-top: 36px;
     }
 
     .hero-desc {
@@ -92,37 +116,48 @@
         justify-content: center;
     }
 
-    .about-img-wrapper {
-        max-width: 500px;
-        margin: 0 auto;
+    .timeline {
+        padding-left: 30px;
     }
 
     .timeline::before {
-        left: 20px;
+        left: 6px;
     }
 
     .timeline-dot {
-        left: -14px;
-        width: 16px;
-        height: 16px;
+        left: -30px;
+        width: 14px;
+        height: 14px;
+    }
+}
+
+@media (max-width: 991.98px), (hover: none) {
+    .project-overlay {
+        position: static;
+        opacity: 1;
+        background: var(--bg-surface-elevated);
+        backdrop-filter: none;
+        border-top: 1px solid var(--border-subtle);
+        padding: 0.75rem 0.9rem;
+        justify-content: flex-start;
     }
 
-    .timeline {
-        padding-left: 50px;
+    .project-links {
+        transform: none;
     }
 }
 
 @media (max-width: 767.98px) {
     .py-100 {
-        padding: 50px 0;
+        padding: 56px 0;
     }
 
     .hero-title {
-        font-size: clamp(3rem, 10vw, 4rem);
+        font-size: clamp(2.1rem, 8.5vw, 3rem);
     }
 
     .section-title {
-        font-size: 2.5rem;
+        font-size: clamp(1.75rem, 6vw, 2.25rem);
     }
 
     .stats-row {
@@ -136,31 +171,23 @@
     .stat-box.border-start.border-end {
         border-left: none !important;
         border-right: none !important;
-        border-top: 1px solid var(--border-color) !important;
-        border-bottom: 1px solid var(--border-color) !important;
+        border-top: 1px solid var(--border-subtle) !important;
+        border-bottom: 1px solid var(--border-subtle) !important;
     }
 
-    .contact-info-wrapper {
-        padding: 30px !important;
-    }
-
+    .contact-info-wrapper,
     .contact-form-wrapper {
-        padding: 30px !important;
+        padding: 28px !important;
     }
 
     .editorial-quote {
-        font-size: 1.8rem;
-    }
-
-    .project-card .project-img-wrapper img {
-        height: 250px;
-        object-fit: cover;
+        font-size: 1.35rem;
     }
 }
 
 @media (max-width: 575.98px) {
     .py-100 {
-        padding: 40px 0;
+        padding: 48px 0;
     }
 
     .hero-btns .btn {
@@ -169,17 +196,18 @@
     }
 
     .timeline {
-        padding-left: 30px;
+        padding-left: 26px;
     }
 
     .timeline::before {
-        left: 10px;
+        left: 5px;
     }
 
     .timeline-dot {
-        left: -4px;
-        width: 14px;
-        height: 14px;
+        left: -26px;
+        width: 12px;
+        height: 12px;
+        top: 22px;
     }
 
     .timeline-content {
@@ -187,11 +215,7 @@
     }
 
     .timeline-content h3 {
-        font-size: 1.2rem;
-    }
-
-    .timeline-content .badge {
-        font-size: 0.7rem;
+        font-size: 1.1rem;
     }
 
     .skill-category {
@@ -199,76 +223,82 @@
     }
 
     .strength-card {
-        padding: 20px 10px !important;
-    }
-
-    .strength-card i {
-        font-size: 2rem !important;
+        padding: 1.25rem 0.75rem !important;
     }
 
     .strength-card h5 {
-        font-size: 0.8rem !important;
+        font-size: 0.85rem !important;
     }
 
-    /* Back to top icon fix for mobile */
     #backToTop {
         width: 38px !important;
         height: 38px !important;
-        right: 15px !important;
+        right: 14px !important;
         top: 50% !important;
         bottom: auto !important;
         margin-top: -19px !important;
         font-size: 0.85rem !important;
     }
-    
+
     .footer .container p {
-        padding-right: 40px;
+        padding-right: 44px;
         padding-left: 10px;
         font-size: 0.85rem;
     }
 }
 
-/* Extra small devices (320px mobile screens) */
 @media (max-width: 380px) {
-    /* Reduce navbar size */
     .custom-nav.pill-nav {
-        padding: 5px 10px !important;
+        padding: 6px 12px;
     }
+
     .logo-text {
         font-size: 1.2rem;
     }
+
+    .theme-toggle-track {
+        width: 54px;
+        height: 26px;
+    }
+
+    .theme-toggle-thumb {
+        width: 26px;
+        height: 26px;
+    }
+
+    [data-theme="dark"] .theme-toggle-thumb {
+        transform: translateX(28px);
+    }
+
     .navbar-toggler {
-        padding: 0.2rem 0.5rem;
+        padding: 4px 7px;
     }
-    
-    /* Contact information icon fix */
-    .contact-info-wrapper .icon-box {
-        width: 35px !important;
-        height: 35px !important;
-    }
-    .contact-info-wrapper .icon-box i {
-        font-size: 1rem !important;
-    }
+
     .contact-info-wrapper {
         padding: 20px !important;
     }
-    
-    /* Fix text sizes to prevent wrapping issues */
-    .contact-info-wrapper h6.fs-7 {
-        font-size: 0.75rem !important;
+
+    .contact-info-wrapper .icon-box,
+    .contact-info-wrapper .icon-box.bg-dark {
+        width: 38px !important;
+        height: 38px !important;
     }
-    .contact-info-wrapper a, .contact-info-wrapper p {
-        font-size: 0.85rem !important;
+
+    .contact-info-wrapper a,
+    .contact-info-wrapper p {
+        font-size: 0.88rem !important;
     }
-    
+
     .hero-title {
-        font-size: 2.2rem;
+        font-size: 2rem;
     }
+
     .section-title {
-        font-size: 1.8rem;
+        font-size: 1.65rem;
     }
+
     .hero-btns .btn {
-        font-size: 0.85rem;
-        padding: 10px 15px;
+        font-size: 0.88rem;
+        padding: 10px 16px;
     }
 }
